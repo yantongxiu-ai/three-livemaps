@@ -1,0 +1,72 @@
+.home-scope, .evidence-content {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: clamp(16px, 3vw, 32px);
+  margin-block: 20px;
+}
+.home-scope h2, .evidence-heading h2 { margin: 0 0 8px; }
+.home-scope p, .evidence-heading p { max-width: 72ch; margin: 0; color: var(--text-2); }
+.evidence-tabs, .evidence-links, .evidence-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.evidence-tabs { margin-top: 20px; gap: 8px; }
+.evidence-tabs a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 5px 14px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.evidence-tabs a[aria-current="page"] { background: #254b3a; color: #fff; border-color: #254b3a; }
+.evidence-flow, .evidence-turns { list-style: none; padding: 0; display: grid; gap: 12px; margin-block: 20px; }
+.evidence-flow li, .evidence-turns li {
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid #578163;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 15px;
+}
+.evidence-flow li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 7px 16px; }
+.finding { font-weight: 700; color: #254b3a; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.finding::after { content: '→'; color: #406c52; font-size: 18px; }
+.finding-question { font-weight: 600; }
+.finding-note, .evidence-turns p { color: var(--text-2); margin: 0; }
+.finding-note, .evidence-flow .evidence-links { grid-column: 2; }
+.evidence-turns h3 { margin: 0 0 6px; }
+.evidence-turns .evidence-links { margin-top: 9px; }
+.evidence-filter { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0; }
+.evidence-filter select { min-height: 40px; padding: 4px 9px; border: 1px solid var(--border-2); border-radius: 7px; font: inherit; color: inherit; background: var(--surface); }
+.evidence-case { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 16px; margin: 6px 0 14px; padding: 12px; border-radius: 10px; background: var(--surface-2); }
+.ocr-image { display: block; width: 100%; border: 1px solid var(--border); background: #f8f7ef; object-fit: contain; }
+.evidence-comparison { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; }
+.evidence-comparison dt { color: var(--text-2); }
+.evidence-comparison dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.evidence-table-wrap { max-width: 100%; overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 9px; }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.evidence-table th, .evidence-table td { padding: 8px 10px; text-align: left; white-space: nowrap; border-block-end: 1px solid var(--border); }
+.evidence-table thead { background: var(--surface-2); }
+.evidence-table tbody tr:last-child > * { border-block-end: 0; }
+.confusion-matrix td.hit { background: #d9eddc; color: #163e29; font-weight: 700; }
+.confusion-matrix td.mismatch { background: #f5decc; color: #793c25; font-weight: 700; }
+.pill-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pill-metrics > div { display: grid; gap: 3px; background: var(--surface-2); padding: 10px; border-radius: 9px; }
+.pill-metrics strong { font-size: clamp(19px, 3vw, 28px); color: #254b3a; }
+.pill-metrics span, .evidence-note { color: var(--text-2); font-size: 14px; }
+.pill-samples { margin-block: 15px; }
+.pill-samples summary { cursor: pointer; }
+.relation-kind { margin-right: 6px; font-size: 12px; color: #254b3a; font-weight: 700; }
+.update-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; padding-block: 12px; }
+.ai-hint { font-size: 13px; color: var(--text-2); margin-block: 7px 12px; }
+@media (max-width: 620px) {
+  .evidence-flow li, .evidence-case { grid-template-columns: minmax(0,1fr); }
+  .finding-note, .evidence-flow .evidence-links { grid-column: 1; }
+  .evidence-filter { margin-block: 6px; }
+  .finding::after { content: '↓'; }
+  .confusion-matrix th, .confusion-matrix td { padding-inline: 6px; }
+}

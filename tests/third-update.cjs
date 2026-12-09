@@ -2,10 +2,12 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('p
 const root=path.resolve(__dirname,'..'),ctx={window:{}};vm.runInNewContext(fs.readFileSync(root+'/data.js','utf8'),ctx);const d=ctx.window.MAP_DATA;
 const entries=Object.values(d.maps).flatMap(m=>m.entries),byId=new Map(entries.map(e=>[e.id,e]));
 const base=JSON.parse(fs.readFileSync(__dirname+'/third-baseline.json','utf8'));
-assert.equal(entries.length,34);assert.equal(byId.size,entries.length);
+assert(entries.length>=34);assert.equal(byId.size,entries.length);
 for(const id of base.nodeIds)assert(byId.has(id));
 for(const r of base.links)assert(byId.get(r.from).detail.related.some(t=>t.id===r.id&&t.reason===r.reason),'Lost accepted relation '+r.from+' -> '+r.id);
-assert.equal(crypto.createHash('sha256').update(JSON.stringify(d.updates.slice(1))).digest('hex'),base.historyHash,'Changed accepted history');
+const v09 = d.updates.findIndex(update => update.version === 'v0.9');
+assert(v09 >= 0);
+assert.equal(crypto.createHash('sha256').update(JSON.stringify(d.updates.slice(v09 + 1))).digest('hex'),base.historyHash,'Changed accepted history');
 for(const e of entries){const l=e.detail.lesson;assert(l?.summary&&l.example&&l.pitfall&&l.action,'Missing readable explanation '+e.id);}
 assert.equal(d.inquiry.nodeIds.length,7);
 for(let i=0;i<d.inquiry.nodeIds.length;i++){

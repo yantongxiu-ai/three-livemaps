@@ -82,7 +82,7 @@ window.Inquiry=(()=>{
    if(entry.detail.sources?.length){for(const id of entry.detail.sources){const s=data.sources.find(s=>s.id===id);const a=el('a','',s.title+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';evidence.append(a,el('p','',s.position+'。'+s.scope));}}
    else evidence.append(el('p','',entry.detail.source));
    article.append(evidence);const actions=el('div','question-actions'),full=el('button','atlas-all','打开节点完整卡片');full.type='button';full.addEventListener('click',()=>openEntry(entry.id));actions.append(full);
-   if(index===lookup.length-1){const a=el('a','atlas-all','下载空白评测表');a.href='assets/ocr-evaluation-template.csv';a.download='OCR评测空白表.csv';actions.append(a);}
+   if(index===lookup.length-1){const a=el('a','atlas-all','下载空白评测表');a.href='assets/ocr-evaluation-template.csv';a.download='OCR评测空白表.csv';const experiment=el('a','atlas-all','看 24 张 OCR 实测');experiment.href='#evidence?section=ocr';actions.append(a,experiment);}
    article.append(actions);
    const pager=el('div','question-pager');for(const [delta,text] of [[-1,'← 上一问'],[1,'下一问 →']]){const b=el('button','atlas-all',text);b.type='button';b.disabled=index+delta<0||index+delta>=lookup.length;b.addEventListener('click',()=>{location.hash='inquiry?step='+lookup[index+delta].id;});pager.append(b);}article.append(pager);
    if(focus&&document.getElementById('view-inquiry').classList.contains('active')){

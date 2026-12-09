@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "e65e7d9c-b570-46ce-a343-632872cb6b10",
+  "receiptId": "8f83127b-6694-4fde-af90-96b47ef43379",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "D:\\GPT WORK\\2026-10-19\\github-ai-github\\work\\three-livemaps-source\\visualizations\\learning-map.json",
   "output": "D:\\GPT WORK\\2026-10-19\\github-ai-github\\work\\three-livemaps-source\\archify-map.html",
   "specification": {
-    "sha256": "7983b2db63593fb958b76cc5dcd47196a3868de9e57d4fac4465d38d780e7b54",
-    "bytes": 3642
+    "sha256": "0554a433943152dfc69e3d53ba6a16109c70805bfadeac30f67dd2390cf8ba3d",
+    "bytes": 3675
   },
   "artifact": {
-    "sha256": "840fa713b53e71b64b166341449844486360bce8b3b7149e322b7a95975d138f",
-    "bytes": 938039
+    "sha256": "d2e872c826c6af9fbc6e2582aabd62323c0d9e226a66a64bc01af9544ae54009",
+    "bytes": 938072
   }
 }
