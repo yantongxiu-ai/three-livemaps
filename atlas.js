@@ -5,7 +5,7 @@ window.LiveAtlas = (() => {
     const maps=['domain','eco','cog'];
     const entries=maps.flatMap(map=>data.maps[map].entries.map(entry=>({...entry,map})));
     const lookup=new Map(entries.map(e=>[e.id,e]));
-    const edges=entries.flatMap(e=>e.detail.related.map(r=>({from:e.id,to:r.id,reason:r.reason})));
+    const edges=entries.flatMap(e=>e.detail.related.map(r=>({from:e.id,to:r.id,reason:r.reason,kind:r.kind})));
     let path=data.paths[0].id,selected=data.paths[0].ids[0],query='';
     function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
     const shell=el('div','atlas'),paths=el('div','atlas-paths');paths.setAttribute('aria-label','选择阅读路径');
@@ -70,7 +70,7 @@ window.LiveAtlas = (() => {
       const detail=el('a','atlas-detail-link','查看完整卡片与来源 ↗');detail.href='#'+entry.map+'?entry='+encodeURIComponent(entry.id);inspector.append(detail);
       for(const [incoming,title] of [[false,'本条目指向'],[true,'指向本条目']]){
         const related=edges.filter(e=>incoming?e.to===entry.id:e.from===entry.id);inspector.append(el('h3','',title+' · '+related.length));
-        related.forEach(r=>{const target=lookup.get(incoming?r.from:r.to);const b=el('button','atlas-relation');b.type='button';b.append(el('strong','',(incoming?'← ':'→ ')+target.name),el('small','',r.reason));b.addEventListener('click',()=>select(target.id,true));inspector.append(b);});
+        related.forEach(r=>{const target=lookup.get(incoming?r.from:r.to);const b=el('button','atlas-relation');b.type='button';b.append(el('strong','',(incoming?'← ':'→ ')+target.name),el('small','',r.kind+' · '+r.reason));b.addEventListener('click',()=>select(target.id,true));inspector.append(b);});
       }
       inspector.append(el('p','','这里只解释条目之间为什么关联；计划状态请在完整卡片中查看。'));
     }

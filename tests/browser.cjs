@@ -13,6 +13,7 @@ const url=process.env.QA_URL||'http://127.0.0.1:8770/';
  const checks=[];async function check(name,fn){await fn();checks.push(name);}
  try{
  await page.goto(url,{waitUntil:'domcontentloaded'});
+ await page.getByRole('heading',{name:'本组研究的范围'}).waitFor();
  await check('Homepage data count and local version',async()=>{assert.equal(await page.locator('#home-entry-count').textContent(),expectedCount+' 个学习条目');assert.equal(await page.locator('#home-version').textContent(),current.updates[0].version);assert.equal(await page.getByRole('heading',{name:/看清一张标签/}).count(),1);});
  await page.screenshot({path:output+'/desktop-home.png',fullPage:true});
  await check('Map search and category filter',async()=>{
