@@ -12,7 +12,7 @@ const context = { window: {} };
 for (const file of ['data.js', 'assets/evidence/results.js']) vm.runInNewContext(input(file).toString(), context);
 const data = context.window.MAP_DATA;
 const results = context.window.RECOGNITION_EVIDENCE;
-assert.equal(data.updates[0].version, 'v0.10');
+assert.equal(data.updates[0].version, 'v1.0');
 assert.match(data.updates[0].feedbackRef, /G40.*G41.*G42.*G43.*G99/);
 assert.equal(data.evidence.findings.length, 3);
 assert.equal(data.evidence.turns.length, 2);
